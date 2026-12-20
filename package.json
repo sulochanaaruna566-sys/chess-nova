@@ -1,0 +1,16 @@
+{
+  "name": "chess-nova",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neon two-player chess with private online rooms",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "chess.js": "0.10.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
