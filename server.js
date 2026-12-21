@@ -42,9 +42,10 @@ const server=http.createServer(async(req,res)=>{try{
   return fail(res,404,'Unknown action');
  }
  if(req.method!=='GET'&&req.method!=='HEAD')return fail(res,405,'Method not allowed');
- let file=url.pathname==='/'?path.join(root,'index.html'):url.pathname==='/chess.js'?require.resolve('chess.js/chess.js'):null;
+ if(url.pathname==='/icon-192.png'||url.pathname==='/icon-512.png'){const n=url.pathname.includes('192')?192:512;const png=require('./icon')(n);res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'public, max-age=86400'});return res.end(req.method==='HEAD'?undefined:png)}
+ let file=url.pathname==='/manifest.webmanifest'?path.join(root,'manifest.webmanifest'):url.pathname==='/sw.js'?path.join(root,'sw.js'):url.pathname==='/'?path.join(root,'index.html'):url.pathname==='/chess.js'?require.resolve('chess.js/chess.js'):null;
  if(!file)return fail(res,404,'Not found');
- res.writeHead(200,{'Content-Type':file.endsWith('.js')?'application/javascript; charset=utf-8':'text/html; charset=utf-8'});if(req.method==='HEAD')return res.end();fs.createReadStream(file).pipe(res);
+ res.writeHead(200,{'Content-Type':file.endsWith('.webmanifest')?'application/manifest+json':file.endsWith('.js')?'application/javascript; charset=utf-8':'text/html; charset=utf-8'});if(req.method==='HEAD')return res.end();fs.createReadStream(file).pipe(res);
  }catch(e){if(!res.headersSent)fail(res,400,'Invalid request');else res.end()}});
 if(require.main===module)server.listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('CHESS NOVA listening on port '+(process.env.PORT||3000)));
 module.exports={server,rooms};
