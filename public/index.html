@@ -44,7 +44,7 @@ $('startAI').onclick=()=>{stop();mode='ai';reset();names={w:playerName(),b:'CHES
 $('create').onclick=async()=>{try{roomCode=null;token=null;watch(await api('create',{name:playerName()}))}catch(e){$('roomStatus').textContent=e.message}};
 $('join').onclick=async()=>{try{roomCode=$('joinCode').value.trim().toUpperCase();token=null;watch(await api('join',{name:playerName()}))}catch(e){$('roomStatus').textContent=e.message}};
 $('flip').onclick=()=>{flipped=!flipped;render()};
-$('undo').onclick=()=>confirmAction('Undo the last move?',()=>{g.undo();last=null;selected=null;moves=[];stamp=Date.now();render()});
+$('undo').onclick=()=>confirmAction(mode==='ai'?'Undo your last turn?':'Undo the last move?',()=>{g.undo();if(mode==='ai'&&g.history().length)g.undo();last=null;selected=null;moves=[];stamp=Date.now();busy=false;render()});
 $('draw').onclick=()=>confirmAction(mode==='room'?'Offer a draw?':'Both players agree to a draw?',()=>mode==='room'?act('draw'):finish('Draw by agreement',null,'Draw'));
 $('resign').onclick=()=>confirmAction('Resign this game?',()=>{if(mode==='room')act('resign');else{let w=g.turn()==='w'?'b':'w';finish(names[w]+' wins by resignation',w,'Resignation')}});
 $('exit').onclick=()=>confirmAction('Leave this match?',home);
