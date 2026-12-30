@@ -34,3 +34,21 @@ Run `npm install` then `npm test`. A GitHub Actions workflow also runs the API s
 
 ## Android APK and Play Store
 The PWA is not an APK or AAB. A separate Android wrapper and signed release build are needed for an APK or Play Store upload. Google Play developer registration and verification are separate from free web installation.
+
+
+## Community comments and owner analytics
+
+The community page stores comments in Supabase. The private NOVA Control Room is protected by a server-verified password and an HTTP-only session cookie. It reports unique visitors, page visits, games started/completed, interest in AI/private rooms/puzzles, theme changes, and approved comments. Visitor IDs are random browser-local identifiers; the app does not store IP addresses in analytics.
+
+### Supabase setup
+1. Create a Supabase project.
+2. Open SQL Editor and run the contents of \`supabase/schema.sql\`.
+3. In the Supabase project settings, copy the Project URL and the service-role key. Never put the service-role key in frontend code or commit it to GitHub.
+4. In the Render service's Environment settings, add:
+   - \`SUPABASE_URL\` = your Supabase Project URL
+   - \`SUPABASE_SERVICE_ROLE_KEY\` = your service-role key
+   - \`ADMIN_PASSWORD\` = a strong, unique admin password
+   - \`ADMIN_SESSION_SECRET\` = a separate random secret with at least 32 characters
+5. Save the environment changes and redeploy/restart the Render service.
+
+Until these environment variables and the SQL schema are configured, comments and analytics will show a setup error. Do not share the service-role key or admin password.
