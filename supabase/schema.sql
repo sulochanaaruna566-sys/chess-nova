@@ -22,3 +22,18 @@ alter table public.comments enable row level security;
 
 -- Do not create public policies. The Node server accesses these tables using
 -- SUPABASE_SERVICE_ROLE_KEY, which must remain private in Render environment variables.
+
+
+-- Exact distinct-visitor count, even when the analytics table grows beyond the API row limit.
+create or replace function public.nova_admin_metrics()
+returns jsonb
+language sql
+security definer
+set search_path = public
+as $$
+  select jsonb_build_object(
+    'unique_visitors', (select count(distinct visitor_id) from public.analytics_events)
+  );
+$$;
+revoke all on function public.nova_admin_metrics() from public, anon, authenticated;
+grant execute on function public.nova_admin_metrics() to service_role;
